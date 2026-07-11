@@ -152,7 +152,10 @@ export class Navigation {
   }
 
   async createAccount(data: AccountEntry) {
-    await this.page.getByRole('button', { name: 'Add account' }).click();
+    await this.page
+      .getByRole('button', { name: 'Add account' })
+      .first()
+      .click();
 
     // Clicking "Create a local account" pushes a second modal whose
     // heading is "Create Local Account". Wait for that heading to
